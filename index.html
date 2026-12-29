@@ -5,41 +5,515 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Agora em Música — um site simples para criar músicas no navegador.">
+  <meta name="color-scheme" content="dark">
   <title>Agora em Música</title>
-  <style>
-    :root { color-scheme: dark; }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background: radial-gradient(circle at 50% 0%, #1b1f3a 0%, #0b0d13 60%);
-      color: #f5f7fb;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      text-align: center;
-    }
-    main { max-width: 560px; }
-    h1 { margin: 0 0 8px; font-size: clamp(2rem, 6vw, 3rem); letter-spacing: -0.02em; }
-    p { margin: 0 0 12px; color: #aab2c5; line-height: 1.5; }
-    .tag {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 6px 12px;
-      border: 1px solid #2a3147;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      color: #8f9bb3;
-    }
-  </style>
+  <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-  <!-- Fase 0: página mínima de verificação. O layout completo entra na Fase 1. -->
-  <main>
-    <h1>Agora em Música</h1>
-    <p>Estrutura inicial do projeto pronta. A interface de criação de músicas será construída na próxima fase.</p>
-    <span class="tag">Fase 0 concluída · PolyForm Strict 1.0.0</span>
-  </main>
+  <!-- Sprite de ícones (SVG inline, sem dependências externas) -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
+    <symbol id="i-metronome" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l5 18H4z"/><path d="M12 15l6-8"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 20h16"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+    <symbol id="i-drum" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="8" rx="8" ry="3.2"/><path d="M4 8v7c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2V8"/><path d="M8 13.5l8-5.5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5v.5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10M21 12h-0"/></symbol>
+    <symbol id="i-disc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  </svg>
+
+  <div class="app">
+    <!-- Barra superior: marca, transporte e ações globais -->
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Agora em Música — início">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="brand-text">
+          <strong>Agora em Música</strong>
+          <small>estúdio de criação</small>
+        </span>
+      </a>
+
+      <div class="transport" role="group" aria-label="Controles de reprodução">
+        <button class="btn btn-play" type="button" data-future="Fase 2" title="Tocar (Fase 2)">
+          <svg class="icon"><use href="#i-play"/></svg><span>Tocar</span>
+        </button>
+        <button class="icon-btn" type="button" data-future="Fase 2" aria-label="Parar" title="Parar (Fase 2)">
+          <svg class="icon"><use href="#i-stop"/></svg>
+        </button>
+        <button class="chip-toggle is-on" type="button" data-toggle aria-pressed="true" title="Repetir em loop">
+          <svg class="icon"><use href="#i-loop"/></svg><span>Loop</span>
+        </button>
+        <button class="chip-toggle" type="button" data-toggle aria-pressed="false" title="Metrônomo (toca só na reprodução)">
+          <svg class="icon"><use href="#i-metronome"/></svg><span>Metrônomo</span>
+        </button>
+        <div class="bpm" role="group" aria-label="Andamento em BPM">
+          <button class="step-btn" type="button" data-bpm-step="-1" aria-label="Diminuir BPM">−</button>
+          <label class="bpm-field">
+            <input id="bpm-input" type="number" inputmode="numeric" value="120" min="40" max="240" aria-label="BPM">
+            <span>BPM</span>
+          </label>
+          <button class="step-btn" type="button" data-bpm-step="1" aria-label="Aumentar BPM">+</button>
+        </div>
+        <output class="timecode" aria-label="Posição atual">001<span>.</span>1<span>.</span>1</output>
+      </div>
+
+      <div class="topbar-right">
+        <label class="volume" title="Volume geral">
+          <svg class="icon"><use href="#i-volume"/></svg>
+          <input id="master-volume" type="range" min="0" max="100" value="75" aria-label="Volume geral">
+          <output id="master-volume-out">75%</output>
+        </label>
+        <button class="btn btn-ghost" type="button" data-open-modal="modal-projects">
+          <svg class="icon"><use href="#i-folder"/></svg><span>Projetos</span>
+        </button>
+        <button class="btn btn-primary" type="button" data-open-modal="modal-export">
+          <svg class="icon"><use href="#i-download"/></svg><span>Exportar</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Barra de ferramentas: instrumento, grade e ajudas musicais -->
+    <section class="toolbar" aria-label="Ferramentas de composição">
+      <div class="tool-group">
+        <span class="tool-label"><svg class="icon"><use href="#i-music"/></svg>Instrumento</span>
+        <div class="select-wrap select-wrap-md">
+          <select id="instrument-select" aria-label="Instrumento">
+            <option>Piano Elétrico</option>
+            <option>Synth Lead</option>
+            <option>Baixo Synth</option>
+            <option>Pad Suave</option>
+            <option>Sino / Pluck</option>
+            <option>8-bit</option>
+          </select>
+        </div>
+        <button class="icon-btn icon-btn-accent" type="button" data-open-modal="modal-import" aria-label="Importar áudio como instrumento" title="Importar áudio como instrumento">
+          <svg class="icon"><use href="#i-upload"/></svg>
+        </button>
+      </div>
+
+      <span class="toolbar-divider" aria-hidden="true"></span>
+
+      <div class="tool-group">
+        <span class="tool-label">Grade</span>
+        <div class="segmented" role="group" aria-label="Resolução da grade">
+          <button type="button" data-seg aria-pressed="false">1/4</button>
+          <button type="button" data-seg aria-pressed="true">1/8</button>
+          <button type="button" data-seg aria-pressed="false">1/16</button>
+        </div>
+      </div>
+
+      <div class="tool-group">
+        <span class="tool-label">Compassos</span>
+        <div class="segmented" role="group" aria-label="Duração do loop em compassos">
+          <button type="button" data-seg aria-pressed="false">2</button>
+          <button type="button" data-seg aria-pressed="true">4</button>
+          <button type="button" data-seg aria-pressed="false">8</button>
+        </div>
+      </div>
+
+      <span class="toolbar-divider" aria-hidden="true"></span>
+
+      <div class="tool-group">
+        <button class="switch is-on" type="button" role="switch" aria-checked="true" data-switch="scale" title="Ligar/desligar ajuda de escala">
+          <span class="switch-track"></span><span class="switch-text">Escala</span>
+        </button>
+        <div class="select-wrap select-wrap-sm">
+          <select id="scale-key" aria-label="Tom da escala">
+            <option>Dó</option><option>Dó♯</option><option>Ré</option><option>Ré♯</option><option>Mi</option><option>Fá</option><option>Fá♯</option><option>Sol</option><option>Sol♯</option><option>Lá</option><option>Lá♯</option><option>Si</option>
+          </select>
+        </div>
+        <div class="select-wrap select-wrap-sm">
+          <select id="scale-mode" aria-label="Modo da escala">
+            <option>Maior</option><option>Menor natural</option><option>Pentatônica maior</option><option>Pentatônica menor</option><option>Dórica</option>
+          </select>
+        </div>
+        <label class="check-inline" title="Encaixar notas criadas e movidas na escala">
+          <input type="checkbox" id="lock-scale"><span>Travar</span>
+        </label>
+      </div>
+
+      <span class="toolbar-divider" aria-hidden="true"></span>
+
+      <div class="tool-group">
+        <button class="switch is-on" type="button" role="switch" aria-checked="true" data-switch="suggest" title="Ligar/desligar sugestão automática">
+          <span class="switch-track"></span><span class="switch-text">Sugestão</span>
+        </button>
+        <button class="btn btn-soft" type="button" data-open-modal="modal-generator">
+          <svg class="icon"><use href="#i-sparkles"/></svg><span>Sugerir ideia</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Área de trabalho: bateria + piano roll -->
+    <main class="workspace">
+      <section class="panel drums-panel" aria-labelledby="drums-title">
+        <header class="panel-head">
+          <div class="panel-title">
+            <span class="panel-icon panel-icon-drums"><svg class="icon"><use href="#i-drum"/></svg></span>
+            <div>
+              <h2 id="drums-title">Bateria</h2>
+              <p>Clique nos passos para montar a base rítmica</p>
+            </div>
+          </div>
+          <div class="panel-actions">
+            <span class="pill-meta">5 pistas · 32 passos</span>
+            <button class="btn btn-ghost btn-sm" type="button" data-future="Fase 3">
+              <svg class="icon"><use href="#i-trash"/></svg><span>Limpar</span>
+            </button>
+          </div>
+        </header>
+        <div class="drums-shell">
+          <div class="drum-labels" id="drum-labels" aria-hidden="true"></div>
+          <div class="drum-grid-scroll" id="drum-scroll" aria-hidden="true">
+            <div class="drum-grid-inner" id="drum-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel roll-panel" aria-labelledby="roll-title">
+        <header class="panel-head">
+          <div class="panel-title">
+            <span class="panel-icon panel-icon-roll"><svg class="icon"><use href="#i-music"/></svg></span>
+            <div>
+              <h2 id="roll-title">Piano roll</h2>
+              <p>Crie notas clicando na grade, arraste para mover e use a borda direita para redimensionar</p>
+            </div>
+          </div>
+          <div class="panel-actions">
+            <span class="pill-meta" id="notes-meta">— notas</span>
+            <button class="btn btn-ghost btn-sm" type="button" data-future="Fase 3">
+              <svg class="icon"><use href="#i-trash"/></svg><span>Limpar notas</span>
+            </button>
+          </div>
+        </header>
+        <div class="roll-shell">
+          <div class="roll-corner" aria-hidden="true"></div>
+          <div class="roll-ruler-viewport"><div class="roll-ruler" id="roll-ruler" aria-hidden="true"></div></div>
+          <div class="keyboard-viewport"><div class="piano-keyboard" id="piano-keyboard"></div></div>
+          <div class="roll-viewport" id="roll-scroll" tabindex="0" aria-label="Área do piano roll (demonstração visual)">
+            <div class="roll-content" id="roll-content">
+              <div class="roll-view" id="roll-view"></div>
+              <div class="roll-notes" id="roll-notes"></div>
+              <div class="playhead-demo" id="playhead-demo" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="statusbar">
+      <div class="status-left">
+        <span>© 2026 MelkZLL</span>
+        <span class="dot" aria-hidden="true">·</span>
+        <button class="link-btn" type="button" data-open-modal="modal-license">Licença</button>
+        <span class="dot" aria-hidden="true">·</span>
+        <span class="muted">PolyForm Strict 1.0.0</span>
+      </div>
+      <div class="status-right">
+        <span class="hint"><kbd>Espaço</kbd> Tocar/Pausar</span>
+        <span class="hint"><kbd>Ctrl</kbd>+<kbd>Z</kbd> Desfazer</span>
+        <span class="hint"><kbd>Del</kbd> Apagar</span>
+        <span class="version">v0.0.1</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal: Meus projetos -->
+  <dialog class="modal modal-md" id="modal-projects" aria-labelledby="projects-title">
+    <header class="modal-head">
+      <div>
+        <span class="modal-eyebrow">Biblioteca</span>
+        <h2 id="projects-title">Meus projetos</h2>
+        <p>Salve, reabra e faça backup das suas músicas neste navegador.</p>
+      </div>
+      <button class="icon-btn modal-close" type="button" data-close-modal aria-label="Fechar"><svg class="icon"><use href="#i-x"/></svg></button>
+    </header>
+    <div class="modal-body">
+      <div class="project-actions">
+        <button class="btn btn-primary btn-sm" type="button" data-future="Fase 5"><svg class="icon"><use href="#i-folder"/></svg><span>Salvar como…</span></button>
+        <button class="btn btn-ghost btn-sm" type="button" data-future="Fase 5">Novo projeto</button>
+        <span class="spacer"></span>
+        <button class="btn btn-ghost btn-sm" type="button" data-future="Fase 5"><svg class="icon"><use href="#i-upload"/></svg><span>Importar backup</span></button>
+        <button class="btn btn-ghost btn-sm" type="button" data-future="Fase 5"><svg class="icon"><use href="#i-download"/></svg><span>Baixar backup</span></button>
+      </div>
+      <div class="empty-state">
+        <span class="empty-icon"><svg class="icon"><use href="#i-folder"/></svg></span>
+        <h3>Nenhum projeto salvo ainda</h3>
+        <p>Quando você salvar uma música, ela aparece aqui. Os projetos ficam guardados apenas neste navegador — baixe um backup <code>.json</code> para levar para outro computador.</p>
+        <button class="btn btn-soft btn-sm" type="button" data-future="Fase 5">Salvar projeto atual</button>
+      </div>
+    </div>
+    <footer class="modal-foot">
+      <span class="foot-note"><svg class="icon"><use href="#i-shield"/></svg>Seus dados não saem do seu navegador.</span>
+      <button class="btn btn-ghost btn-sm" type="button" data-close-modal>Fechar</button>
+    </footer>
+  </dialog>
+
+  <!-- Modal: Importar áudio -->
+  <dialog class="modal modal-md" id="modal-import" aria-labelledby="import-title">
+    <header class="modal-head">
+      <div>
+        <span class="modal-eyebrow">Instrumentos personalizados</span>
+        <h2 id="import-title">Importar áudio</h2>
+        <p>Use um som do seu computador como instrumento no piano roll — ou como batida de bateria.</p>
+      </div>
+      <button class="icon-btn modal-close" type="button" data-close-modal aria-label="Fechar"><svg class="icon"><use href="#i-x"/></svg></button>
+    </header>
+    <div class="modal-body">
+      <button class="dropzone" type="button" data-future="Fase 5">
+        <span class="dropzone-icon"><svg class="icon"><use href="#i-upload"/></svg></span>
+        <strong>Arraste um arquivo de áudio aqui</strong>
+        <span>ou clique para escolher do computador</span>
+        <small>WAV, MP3, OGG ou M4A · até 30 MB</small>
+      </button>
+
+      <div class="form-grid">
+        <label class="field">
+          <span class="field-label">Nome do instrumento</span>
+          <input type="text" placeholder="Ex.: Meu piano" maxlength="40" value="">
+        </label>
+        <label class="field">
+          <span class="field-label">Nota raiz <em>(altura original do áudio)</em></span>
+          <span class="select-wrap">
+            <select aria-label="Nota raiz">
+              <option>C2</option><option>C3</option><option selected>C4</option><option>C5</option><option>C6</option>
+            </select>
+          </span>
+        </label>
+      </div>
+
+      <fieldset class="fieldset">
+        <legend class="field-label">Modo de reprodução</legend>
+        <div class="option-cards">
+          <label class="option-card">
+            <input type="radio" name="sample-mode" value="follow" checked>
+            <span class="option-card-body"><strong>Seguir nota</strong><small>Toca enquanto a nota estiver ativa e solta com suavidade no final. Ideal para melodias e acordes.</small></span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="sample-mode" value="oneshot">
+            <span class="option-card-body"><strong>One-shot</strong><small>Toca o áudio inteiro até o fim, sem cortar. Ideal para efeitos e percussão.</small></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <label class="field">
+        <span class="field-label field-label-row">Volume do instrumento <output id="import-volume-out">80%</output></span>
+        <input id="import-volume" type="range" min="0" max="100" value="80" aria-label="Volume do instrumento">
+      </label>
+
+      <p class="note-box"><svg class="icon"><use href="#i-info"/></svg><span>A altura das notas é ajustada automaticamente a partir dessa nota raiz. O arquivo fica salvo apenas no seu navegador e nada é enviado para servidores.</span></p>
+    </div>
+    <footer class="modal-foot">
+      <span class="foot-note">Dica: para bateria, use o botão de importar em cada pista.</span>
+      <div class="foot-actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-close-modal>Cancelar</button>
+        <button class="btn btn-primary btn-sm" type="button" data-future="Fase 5"><svg class="icon"><use href="#i-upload"/></svg><span>Importar instrumento</span></button>
+      </div>
+    </footer>
+  </dialog>
+
+  <!-- Modal: Exportar -->
+  <dialog class="modal modal-lg" id="modal-export" aria-labelledby="export-title">
+    <header class="modal-head">
+      <div>
+        <span class="modal-eyebrow">Salvar música</span>
+        <h2 id="export-title">Exportar</h2>
+        <p>Baixe sua composição para ouvir fora do site ou abrir em outro programa de música.</p>
+      </div>
+      <button class="icon-btn modal-close" type="button" data-close-modal aria-label="Fechar"><svg class="icon"><use href="#i-x"/></svg></button>
+    </header>
+    <div class="modal-body">
+      <div class="form-row">
+        <div>
+          <span class="field-label">Repetições do loop</span>
+          <p class="field-hint">Quantas vezes o loop completo será repetido no arquivo.</p>
+        </div>
+        <div class="segmented segmented-lg" role="group" aria-label="Repetições do loop">
+          <button type="button" data-seg aria-pressed="true">1x</button>
+          <button type="button" data-seg aria-pressed="false">2x</button>
+          <button type="button" data-seg aria-pressed="false">4x</button>
+        </div>
+      </div>
+
+      <div class="export-grid">
+        <article class="export-card">
+          <div class="export-card-top">
+            <span class="export-icon export-icon-wav"><svg class="icon"><use href="#i-wave"/></svg></span>
+            <span class="badge badge-teal">Sem compressão</span>
+          </div>
+          <h3>WAV</h3>
+          <p>Áudio estéreo 16 bits · 44,1 kHz. Melhor qualidade para editar ou guardar com fidelidade.</p>
+          <button class="btn btn-soft btn-block" type="button" data-future="Fase 6"><svg class="icon"><use href="#i-download"/></svg><span>Baixar WAV</span></button>
+        </article>
+        <article class="export-card">
+          <div class="export-card-top">
+            <span class="export-icon export-icon-mp3"><svg class="icon"><use href="#i-disc"/></svg></span>
+            <span class="badge badge-violet">Arquivo leve</span>
+          </div>
+          <h3>MP3</h3>
+          <p>Áudio estéreo · 192 kbps. Ideal para compartilhar e ouvir no celular.</p>
+          <button class="btn btn-soft btn-block" type="button" data-future="Fase 6"><svg class="icon"><use href="#i-download"/></svg><span>Baixar MP3</span></button>
+        </article>
+        <article class="export-card">
+          <div class="export-card-top">
+            <span class="export-icon export-icon-midi"><svg class="icon"><use href="#i-music"/></svg></span>
+            <span class="badge badge-amber">Para outros apps</span>
+          </div>
+          <h3>MIDI</h3>
+          <p>Notas, durações, andamento e bateria no padrão GM. Não inclui os timbres do site.</p>
+          <button class="btn btn-soft btn-block" type="button" data-future="Fase 6"><svg class="icon"><use href="#i-download"/></svg><span>Baixar MIDI</span></button>
+        </article>
+      </div>
+
+      <p class="note-box"><svg class="icon"><use href="#i-info"/></svg><span>WAV e MP3 são renderizados exatamente como você ouve no site — sem o metrônomo — e incluem instrumentos importados. O MIDI carrega apenas as notas, o andamento e a marcação de bateria.</span></p>
+    </div>
+    <footer class="modal-foot">
+      <span class="foot-note">Formatos disponíveis: <code>.wav</code> <code>.mp3</code> <code>.mid</code></span>
+      <button class="btn btn-ghost btn-sm" type="button" data-close-modal>Fechar</button>
+    </footer>
+  </dialog>
+
+  <!-- Modal: Sugestão automática -->
+  <dialog class="modal modal-md" id="modal-generator" aria-labelledby="generator-title">
+    <header class="modal-head">
+      <div>
+        <span class="modal-eyebrow"><svg class="icon"><use href="#i-sparkles"/></svg>Sugestão automática</span>
+        <h2 id="generator-title">Gerar ideia</h2>
+        <p>Crie uma base de acordes, uma melodia ou os dois — e edite tudo depois.</p>
+      </div>
+      <button class="icon-btn modal-close" type="button" data-close-modal aria-label="Fechar"><svg class="icon"><use href="#i-x"/></svg></button>
+    </header>
+    <div class="modal-body">
+      <div class="form-grid form-grid-3">
+        <label class="field">
+          <span class="field-label">Tom</span>
+          <span class="select-wrap">
+            <select id="gen-key" aria-label="Tom da sugestão">
+              <option>Dó</option><option>Dó♯</option><option>Ré</option><option>Ré♯</option><option>Mi</option><option>Fá</option><option>Fá♯</option><option>Sol</option><option>Sol♯</option><option>Lá</option><option>Lá♯</option><option>Si</option>
+            </select>
+          </span>
+        </label>
+        <label class="field">
+          <span class="field-label">Modo</span>
+          <span class="select-wrap">
+            <select id="gen-mode" aria-label="Modo da sugestão">
+              <option>Maior</option><option>Menor natural</option><option>Pentatônica maior</option><option>Pentatônica menor</option><option>Dórica</option>
+            </select>
+          </span>
+        </label>
+        <div class="field field-align-end">
+          <button class="btn btn-ghost btn-sm" type="button" data-future="Fase 4" title="Copiar o tom e o modo escolhidos na barra de ferramentas">Usar tom da grade</button>
+        </div>
+      </div>
+      <p class="field-hint field-hint-block">O tom e o modo da sugestão são independentes da ajuda de escala da barra de ferramentas.</p>
+
+      <fieldset class="fieldset">
+        <legend class="field-label">O que gerar</legend>
+        <div class="segmented segmented-lg segmented-block" role="group" aria-label="Tipo de sugestão">
+          <button type="button" data-seg aria-pressed="false">Acordes</button>
+          <button type="button" data-seg aria-pressed="false">Melodia</button>
+          <button type="button" data-seg aria-pressed="true">Ambos</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="fieldset">
+        <legend class="field-label">Aplicar nos compassos</legend>
+        <div class="bar-chips" role="group" aria-label="Compassos que serão preenchidos">
+          <button class="bar-chip" type="button" data-chip-toggle aria-pressed="true">1</button>
+          <button class="bar-chip" type="button" data-chip-toggle aria-pressed="true">2</button>
+          <button class="bar-chip" type="button" data-chip-toggle aria-pressed="true">3</button>
+          <button class="bar-chip" type="button" data-chip-toggle aria-pressed="true">4</button>
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="gen-fill-empty">
+          <span>Preencher apenas os compassos vazios (não apaga o que você já compôs)</span>
+        </label>
+      </fieldset>
+
+      <p class="note-box"><svg class="icon"><use href="#i-info"/></svg><span>A sugestão entra como uma única ação no histórico. Se não gostar, pressione <kbd>Ctrl</kbd>+<kbd>Z</kbd> para desfazer tudo de uma vez.</span></p>
+    </div>
+    <footer class="modal-foot">
+      <span class="foot-note">Você poderá editar cada nota normalmente depois.</span>
+      <div class="foot-actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-close-modal>Cancelar</button>
+        <button class="btn btn-primary btn-sm" type="button" data-future="Fase 4"><svg class="icon"><use href="#i-sparkles"/></svg><span>Gerar ideia</span></button>
+      </div>
+    </footer>
+  </dialog>
+
+  <!-- Modal: Licença e termos -->
+  <dialog class="modal modal-lg" id="modal-license" aria-labelledby="license-title">
+    <header class="modal-head">
+      <div>
+        <span class="modal-eyebrow"><svg class="icon"><use href="#i-shield"/></svg>Transparência</span>
+        <h2 id="license-title">Licença e termos</h2>
+        <p>Agora em Música é um projeto de código-fonte disponível (<em>source-available</em>).</p>
+      </div>
+      <button class="icon-btn modal-close" type="button" data-close-modal aria-label="Fechar"><svg class="icon"><use href="#i-x"/></svg></button>
+    </header>
+    <div class="modal-body">
+      <div class="license-hero">
+        <span class="license-mark"><svg class="icon"><use href="#i-shield"/></svg></span>
+        <div>
+          <strong>PolyForm Strict License 1.0.0</strong>
+          <span>Copyright © 2026 MelkZLL · Todos os direitos reservados ao titular conforme a licença.</span>
+        </div>
+      </div>
+
+      <div class="license-columns">
+        <section class="license-box license-yes">
+          <h3><span class="license-bullet"><svg class="icon"><use href="#i-check"/></svg></span>Você pode</h3>
+          <ul>
+            <li>Ler e estudar o código-fonte.</li>
+            <li>Usar o site e o código para fins pessoais, estudo, pesquisa, hobby ou em organizações sem fins lucrativos.</li>
+          </ul>
+        </section>
+        <section class="license-box license-no">
+          <h3><span class="license-bullet"><svg class="icon"><use href="#i-x"/></svg></span>Você não pode</h3>
+          <ul>
+            <li>Distribuir ou republicar o código, inclusive hospedar cópias próprias do site.</li>
+            <li>Modificar o código ou criar versões derivadas.</li>
+            <li>Usar o código comercialmente ou dentro de empresas com fins lucrativos.</li>
+            <li>Sublicenciar ou transferir a licença.</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="license-box license-highlight">
+        <h3><span class="license-bullet"><svg class="icon"><use href="#i-music"/></svg></span>Suas músicas são suas</h3>
+        <p>As músicas que você compõe e exporta (WAV, MP3 e MIDI) pertencem 100% a você e podem ser usadas para qualquer finalidade, inclusive comercial. A licença restringe o código do site — não as suas composições.</p>
+      </section>
+
+      <div class="license-notes">
+        <p><strong>Privacidade:</strong> tudo funciona no seu navegador. Projetos e áudios importados ficam salvos apenas neste dispositivo e não são enviados a servidores.</p>
+        <p><strong>Tecnologias de terceiros:</strong> o codificador de MP3 <code>lamejs</code> (@breezystack/lamejs) é distribuído sob LGPL-3.0. Os avisos completos ficam em <code>THIRD_PARTY_NOTICES.md</code> no repositório.</p>
+      </div>
+    </div>
+    <footer class="modal-foot modal-foot-wrap">
+      <div class="foot-links">
+        <a class="text-link" href="https://github.com/MelkZLL/AgoraEmMusica" target="_blank" rel="noopener noreferrer">Repositório no GitHub <svg class="icon"><use href="#i-external"/></svg></a>
+        <a class="text-link" href="https://polyformproject.org/licenses/strict/1.0.0" target="_blank" rel="noopener noreferrer">Texto oficial da licença <svg class="icon"><use href="#i-external"/></svg></a>
+      </div>
+      <button class="btn btn-ghost btn-sm" type="button" data-close-modal>Fechar</button>
+    </footer>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/main.js"></script>
 </body>
 </html>
